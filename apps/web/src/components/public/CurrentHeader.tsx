@@ -1,5 +1,5 @@
 "use client";
-import ArcanumMark from "./ArcanumMark";
+import { HeaderFilters } from "./FeedFilters";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCurrentNavigation } from "./CurrentExperience";
 export default function CurrentHeader() {
@@ -16,7 +16,7 @@ export default function CurrentHeader() {
       <a
         className="current-lockup"
         href="/updates"
-        aria-label="Arcanum Current — newest updates"
+        aria-label="The Arcanum — The Current"
         onClick={(event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
             return;
@@ -33,8 +33,15 @@ export default function CurrentHeader() {
           }
         }}
       >
-        <ArcanumMark /> <span className="current-companion">Current</span>
+        <img
+          src="/current-icons/native-mark.svg"
+          alt=""
+          width="30"
+          height="30"
+        />{" "}
+        <span className="atlas-wordmark">The Arcanum</span>
       </a>
+      {home && view === "updates" && <HeaderFilters />}
     </header>
   );
 }

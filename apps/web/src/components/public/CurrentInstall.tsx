@@ -9,6 +9,7 @@ type InstallEvent = Event & {
 const key = "arcanum.current.install-invite.v1";
 const Install = createContext<{
   installed: boolean;
+  standalone: boolean;
   ready: boolean;
   eligible: boolean;
   busy: boolean;
@@ -22,6 +23,7 @@ export function CurrentInstallProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const [standalone, setStandalone] = useState(false);
   const [installed, setInstalled] = useState(false),
     [ready, setReady] = useState(false),
     [dismissed, setDismissed] = useState(true),
@@ -33,7 +35,7 @@ export function CurrentInstallProvider({
   useEffect(() => {
     const display = matchMedia("(display-mode: standalone)");
     const detect = () =>
-      setInstalled(
+      setStandalone(
         display.matches ||
           (navigator as Navigator & { standalone?: boolean }).standalone ===
             true,
@@ -80,7 +82,7 @@ export function CurrentInstallProvider({
     }
   };
   const action = async (fallback?: () => void) => {
-    if (inFlight.current || installed) return;
+    if (inFlight.current || installed || standalone) return;
     const event = prompt.current;
     if (!event) {
       if (fallback) fallback();
@@ -104,12 +106,21 @@ export function CurrentInstallProvider({
   };
   return (
     <Install.Provider
-      value={{ installed, ready, dismissed, eligible, busy, action, dismiss }}
+      value={{
+        installed: installed || standalone,
+        standalone,
+        ready,
+        dismissed,
+        eligible,
+        busy,
+        action,
+        dismiss,
+      }}
     >
       {children}
       {instructions && (
         <CurrentPanel
-          title="Add Arcanum Current"
+          title="Add The Current"
           label="Stay current"
           onClose={() => setInstructions(false)}
         >
@@ -156,15 +167,9 @@ export function InstallInstructions() {
         · <a href="https://support.apple.com/104996">Safari on Mac help ↗</a>
       </p>
       <p>
-        Installation stays on this website’s origin. This protected preview is
-        separate from the public site; a preview installation does not migrate
-        automatically. Existing installed names may refresh later or need
-        reinstalling.
-      </p>
-      <p>
-        No login is required by Current to read or install. Hosting protection
-        still applies to this preview. This adds convenient access; it does not
-        enable alerts or install native Arcanum.
+        The Current is a web app. Installing it keeps a shortcut on this device.
+        The native Alpha requires an invitation. You can read and explore in your
+        browser.{" "}
       </p>
     </>
   );
@@ -173,17 +178,17 @@ export function CurrentArrival() {
   const install = useCurrentInstall();
   if (!install?.ready || install.installed || install.dismissed) return null;
   return (
-    <aside className="current-install-invite" aria-label="Add Arcanum Current">
+    <aside className="current-install-invite" aria-label="Add The Current">
       <div>
         <strong>Follow the developing ARCnet.</strong>
-        <p>Add Arcanum Current to your device.</p>
+        <p>Add The Current to your device.</p>
         <button
           type="button"
           className="current-action"
           disabled={install.busy}
           onClick={() => install.action()}
         >
-          {install.busy ? "Opening install…" : "Add Arcanum Current"}
+          {install.busy ? "Opening install…" : "Add The Current"}
         </button>
       </div>
       <button

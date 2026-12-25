@@ -1,18 +1,20 @@
 "use client";
+import { useCurrentReading } from "./CurrentReading";
 import { useEffect, useRef } from "react";
 import { useCurrentNavigation } from "./CurrentExperience";
 import { usePathname } from "next/navigation";
 import { Rss, Smartphone, Route } from "lucide-react";
 const destinations = [
-  { id: "updates", label: "Updates", icon: Rss },
-  { id: "available", label: "Available", icon: Smartphone },
-  { id: "next", label: "Coming next", icon: Route },
+  { id: "updates", label: "Current", icon: Rss },
+  { id: "available", label: "Experience", icon: Smartphone },
+  { id: "next", label: "Explore", icon: Route },
 ] as const;
 export default function UpdatesTray({
   active = "updates",
 }: {
   active?: string;
 }) {
+  const { unread } = useCurrentReading();
   const pathname = usePathname();
   const navigation = useCurrentNavigation();
   const selected = navigation?.view ?? active;
@@ -77,6 +79,14 @@ export default function UpdatesTray({
         >
           <Icon size={22} aria-hidden="true" />
           <span>{label}</span>
+          {id === "next" && unread.size > 0 && (
+            <span
+              className="tray-unread"
+              aria-label={unread.size + " unread posts"}
+            >
+              {unread.size}
+            </span>
+          )}
         </a>
       ))}
     </nav>

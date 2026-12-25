@@ -1,107 +1,169 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ChevronRight } from "lucide-react";
-import CurrentTopicVisual, { type RoadmapTopic } from "./CurrentTopicVisual";
+import { useSearchParams } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import CurrentTopicVisual, { type VisualTopic } from "./CurrentTopicVisual";
 
-type Domain = {
-  id: string;
+import type { PillarId, UpdatePost } from "@/lib/update-posts";
+import { useCurrentReading } from "./CurrentReading";
+import CurrentPanel from "./CurrentPanel";
+import UpdateStory from "./UpdateStory";
+import { BadgeInvitation } from "./CurrentBadge";
+type Pillar = {
+  id: PillarId;
   title: string;
-  summary: string;
-  topic: RoadmapTopic;
+  topic: VisualTopic;
   content: ReactNode;
 };
+const legacyDomains: Record<string, string> = {
+  application: "hope",
+  technology: "arcnet",
+  web: "arcanum",
+};
+
 export default function CurrentCards({
   entries,
-  label,
+  posts,
 }: {
-  entries: Domain[];
-  label: string;
+  entries: Pillar[];
+  posts: UpdatePost[];
 }) {
-  const [selected, select] = useState<Domain | null>(null);
+  const { unread } = useCurrentReading();
+  const [story, setStory] = useState<UpdatePost | null>(null);
+  const byPillar = (id: PillarId) => posts.filter((p) => p.pillar === id);
+  const unreadCount = (id: PillarId) =>
+    byPillar(id).filter((p) => unread.has(p.id)).length;
+  const search = useSearchParams();
+  const domain = search.get("domain") ?? "";
+  const selected = entries.find(
+    (p) => p.id === (legacyDomains[domain] ?? domain),
+  );
   const tiles = useRef<HTMLDivElement>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const reading = useRef<HTMLDivElement>(null);
+  const switcher = useRef<HTMLDivElement>(null);
+  const firstTile = useRef<string | undefined>(undefined);
+  function go(id?: string) {
+    const url = new URL(location.href);
+    url.searchParams.set("view", "next");
+    for (const key of ["domain", "guide", "from"]) url.searchParams.delete(key);
+    if (id) url.searchParams.set("domain", id);
+    url.hash = "";
+    history.replaceState(null, "", url);
+  }
   function back() {
-    const id = selected?.id;
-    select(null);
+    const restore = firstTile.current ?? selected?.id;
+    go();
     requestAnimationFrame(() =>
       tiles.current
-        ?.querySelector<HTMLButtonElement>(`[data-domain="${id}"]`)
+        ?.querySelector<HTMLButtonElement>(`[data-domain="${restore}"]`)
         ?.focus(),
     );
   }
   if (!selected)
     return (
       <div
-        className="roadmap-tiles"
-        role="group"
-        aria-label={label}
+        className="roadmap-tiles pillar-map"
         ref={tiles}
+        role="group"
+        aria-label="Explore the five pillars"
       >
-        {entries.map((entry) => (
+        {entries.map((p) => (
           <button
             type="button"
-            key={entry.id}
-            data-domain={entry.id}
             className="roadmap-tile"
+            key={p.id}
+            data-domain={p.id}
             onClick={() => {
-              tiles.current
-                ?.closest(".roadmap")
-                ?.scrollTo({ top: 0, behavior: "instant" });
-              select(entry);
-              requestAnimationFrame(() => heading.current?.focus());
+              firstTile.current = p.id;
+              go(p.id);
+              requestAnimationFrame(() =>
+                switcher.current
+                  ?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
+                  ?.focus({ preventScroll: true }),
+              );
             }}
           >
-            <CurrentTopicVisual topic={entry.topic} />
-            <span className="roadmap-tile-copy">
-              <strong>{entry.title}</strong>
-              <span>{entry.summary}</span>
+            <CurrentTopicVisual
+              topic={p.topic}
+              pearlFront={p.id === "arcanum"}
+            />
+            <strong>{p.title}</strong>
+            <span
+              className="pillar-unread"
+              aria-label={unreadCount(p.id) + " unread posts"}
+            >
+              {unreadCount(p.id)}
             </span>
-            <ChevronRight aria-hidden="true" size={18} />
           </button>
         ))}
       </div>
     );
   return (
     <div className="roadmap-expanded">
-      <div className="roadmap-controls">
+      <div className="roadmap-controls pillar-controls">
         <button
-          type="button"
           className="roadmap-back"
-          aria-label="Back to domains"
+          type="button"
+          aria-label="Back to Explore map"
           onClick={back}
         >
           <ArrowLeft size={20} aria-hidden="true" />
+          <span>Explore</span>
         </button>
-        <h2 id="roadmap-selected" ref={heading} tabIndex={-1}>
-          {selected.title}
-        </h2>
-        <div role="group" aria-label="Switch domain" className="roadmap-switch">
-          {entries.map((entry) => (
+        <div
+          className="roadmap-switch pillar-switch"
+          ref={switcher}
+          role="group"
+          aria-label="Switch pillar"
+        >
+          {entries.map((p) => (
             <button
+              key={p.id}
               type="button"
-              key={entry.id}
-              aria-label={entry.title}
-              aria-pressed={selected.id === entry.id}
-              onClick={() => {
-                select(entry);
-                reading.current?.scrollTo({ top: 0, behavior: "instant" });
-              }}
+              aria-label={p.title}
+              aria-pressed={selected.id === p.id}
+              onClick={() => go(p.id)}
             >
-              <CurrentTopicVisual topic={entry.topic} />
+              <CurrentTopicVisual
+                topic={p.topic}
+                pearlFront={p.id === "arcanum"}
+              />
+              {selected.id === p.id && <span>{p.title}</span>}
             </button>
           ))}
         </div>
       </div>
-      <div
+      <section
+        key={selected.id + ":" + (search.get("guide") ?? "")}
         className="roadmap-reading"
-        role="region"
-        aria-labelledby="roadmap-selected"
-        ref={reading}
-        tabIndex={0}
+        aria-label={selected.title + " subjects"}
       >
+        <h2 className="sr-only">{selected.title}</h2>
+        {byPillar(selected.id).length > 0 && (
+          <details className="pillar-reading-list">
+            <summary>Posts · {unreadCount(selected.id)} unread</summary>
+            {byPillar(selected.id).map((post) => (
+              <button
+                type="button"
+                key={post.id}
+                onClick={(e) => {
+                  e.currentTarget.focus({ preventScroll: true });
+                  setStory(post);
+                }}
+              >
+                {post.title}
+                {unread.has(post.id) && <small>Unread</small>}
+              </button>
+            ))}
+          </details>
+        )}
+        {story && (
+          <CurrentPanel title={story.title} onClose={() => setStory(null)}>
+            <UpdateStory post={story} />
+          </CurrentPanel>
+        )}
         {selected.content}
-      </div>
+        <BadgeInvitation settings />
+      </section>
     </div>
   );
 }

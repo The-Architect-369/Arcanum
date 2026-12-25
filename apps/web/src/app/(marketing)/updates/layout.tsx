@@ -1,6 +1,8 @@
+import { CurrentReading } from "@/components/public/CurrentReading";
+import { allUpdatePosts } from "@/lib/update-posts";
 import type { Metadata, Viewport } from "next";
 export const metadata: Metadata = {
-  applicationName: "Arcanum Current",
+  applicationName: "The Current",
   icons: {
     icon: "/current-icons/icon-192.png",
     apple: "/current-icons/icon-192.png",
@@ -8,7 +10,7 @@ export const metadata: Metadata = {
   manifest: "/updates/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Arcanum Current",
+    title: "The Current",
     statusBarStyle: "default",
   },
 };
@@ -25,5 +27,13 @@ export default function UpdatesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <CurrentReading
+      publishedIds={allUpdatePosts
+        .filter((p) => p.publication === "published")
+        .map((p) => p.id)}
+    >
+      {children}
+    </CurrentReading>
+  );
 }

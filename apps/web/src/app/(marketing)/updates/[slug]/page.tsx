@@ -1,3 +1,4 @@
+import UpdateStory from "@/components/public/UpdateStory";
 import UpdatesTray from "@/components/public/UpdatesTray";
 import { notFound } from "next/navigation";
 import { PublicShell } from "@/components/public/PublicShell";
@@ -40,21 +41,8 @@ export default async function UpdateDetail({
         >
           ← Back to Updates
         </a>
-        <p className="updates-meta">
-          <time dateTime={post.date}>{post.date}</time> · {post.status}
-        </p>
         <h1>{post.title}</h1>
-        {post.summary && <p className="updates-panel-lead">{post.summary}</p>}
-        <p>{post.detail}</p>
-        {post.source && (
-          <p>
-            <a href={post.source}>Inspect the source record ↗</a>
-          </p>
-        )}
-        <p className="updates-footnote">
-          Dated record. Integration, public availability and Human acceptance
-          are separate states.
-        </p>
+        <UpdateStory post={post} />
       </article>
     </PublicShell>
   );

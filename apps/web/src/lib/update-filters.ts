@@ -15,18 +15,22 @@ export const emptyUpdateFilters: UpdateFilters = {
 };
 export function filterUpdates(posts: UpdatePost[], filters: UpdateFilters) {
   const query = filters.text.trim().toLocaleLowerCase();
-  return posts
-    .filter(
-      (post) =>
-        (!query ||
-          [post.title, post.summary, post.detail, post.status]
-            .join(" ")
-            .toLocaleLowerCase()
-            .includes(query)) &&
-        (filters.topic === "all" || post.topic === filters.topic) &&
-        (filters.type === "all" || post.updateType === filters.type) &&
-        (!filters.from || post.date >= filters.from) &&
-        (!filters.to || post.date <= filters.to),
-    )
-    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  return posts.filter(
+    (post) =>
+      (!query ||
+        [
+          post.title,
+          post.summary,
+          post.sampleReflection,
+          ...post.paragraphs,
+          post.status,
+        ]
+          .join(" ")
+          .toLocaleLowerCase()
+          .includes(query)) &&
+      (filters.topic === "all" || post.topic === filters.topic) &&
+      (filters.type === "all" || post.updateType === filters.type) &&
+      (!filters.from || post.date >= filters.from) &&
+      (!filters.to || post.date <= filters.to),
+  );
 }

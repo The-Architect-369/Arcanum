@@ -1,27 +1,19 @@
 "use client";
+
 import { useEffect, useRef, useState } from "react";
+import { useFeedFilters } from "./FeedFilters";
 import UpdateRows from "./UpdateRows";
 import type { UpdatePost } from "@/lib/update-posts";
-import {
-  emptyUpdateFilters,
-  filterUpdates,
-  type UpdateFilters,
-} from "@/lib/update-filters";
+import { emptyUpdateFilters, filterUpdates } from "@/lib/update-filters";
 export default function UpdatesFeed({ posts }: { posts: UpdatePost[] }) {
-  const [filters, setFilters] = useState<UpdateFilters>(emptyUpdateFilters);
+  const { filters, setFilters } = useFeedFilters()!;
   const [limit, setLimit] = useState(6);
   const sentinel = useRef<HTMLDivElement>(null);
   const result = filterUpdates(posts, filters);
-  const active =
-    filters.text.trim() !== "" ||
-    filters.topic !== "all" ||
-    filters.type !== "all" ||
-    filters.from !== "" ||
-    filters.to !== "";
-  function change(key: keyof UpdateFilters, value: string) {
-    setFilters((previous) => ({ ...previous, [key]: value }));
+  const count = limit;
+  useEffect(() => {
     setLimit(6);
-  }
+  }, [filters]);
   useEffect(() => {
     const resetTop = () =>
       document.querySelector("#public-main")?.scrollTo({
@@ -52,89 +44,8 @@ export default function UpdatesFeed({ posts }: { posts: UpdatePost[] }) {
   }, [limit, result.length]);
   return (
     <>
-      <div className="updates-feed-tools">
-        <details className="updates-search-drawer">
-          <summary>Search &amp; filters{active ? " · active" : ""}</summary>
-          <div
-            className="updates-filters"
-            aria-label="Search and filter updates"
-          >
-            <label className="updates-search">
-              Search updates
-              <input
-                type="search"
-                value={filters.text}
-                onChange={(event) => change("text", event.target.value)}
-                placeholder="A topic, a word, a question…"
-              />
-            </label>
-            <details className="updates-filter-options">
-              <summary>Filters{active ? " · active" : ""}</summary>
-              <div className="updates-filter-fields">
-                <label>
-                  Topic
-                  <select
-                    value={filters.topic}
-                    onChange={(event) => change("topic", event.target.value)}
-                  >
-                    <option value="all">All topics</option>
-                    <option value="arcanum">Arcanum</option>
-                    <option value="arcnet">ARCnet</option>
-                    <option value="website">Website</option>
-                  </select>
-                </label>
-                <label>
-                  Update type
-                  <select
-                    value={filters.type}
-                    onChange={(event) => change("type", event.target.value)}
-                  >
-                    <option value="all">All updates</option>
-                    <option value="release">Releases</option>
-                    <option value="progress">Progress</option>
-                    <option value="website">Website notes</option>
-                  </select>
-                </label>
-                <label>
-                  From
-                  <input
-                    type="date"
-                    value={filters.from}
-                    onChange={(event) => change("from", event.target.value)}
-                  />
-                </label>
-                <label>
-                  Through
-                  <input
-                    type="date"
-                    value={filters.to}
-                    onChange={(event) => change("to", event.target.value)}
-                  />
-                </label>
-              </div>
-            </details>
-            <div className="updates-filter-result">
-              <span role="status">
-                {result.length} {result.length === 1 ? "update" : "updates"}
-                {active ? " · filters active" : " · newest first"}
-              </span>
-              {active && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFilters(emptyUpdateFilters);
-                    setLimit(6);
-                  }}
-                >
-                  Reset all
-                </button>
-              )}
-            </div>
-          </div>
-        </details>
-      </div>
       {result.length ? (
-        <UpdateRows posts={result.slice(0, limit)} />
+        <UpdateRows posts={result.slice(0, count)} />
       ) : (
         <div className="updates-empty" role="status">
           <h3>No updates match yet.</h3>
@@ -169,7 +80,7 @@ export default function UpdatesFeed({ posts }: { posts: UpdatePost[] }) {
         </button>
       )}
       <p className="updates-footnote">
-        You’re reading a curated published record.{" "}
+        Browse posts by their original dates.{" "}
         <a href="/updates/archive">Browse the dated archive</a>.
       </p>
     </>

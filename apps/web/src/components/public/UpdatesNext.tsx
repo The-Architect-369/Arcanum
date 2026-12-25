@@ -1,142 +1,183 @@
-import type { ReactNode } from "react";
+import ArcnetSubjects from "./ArcnetSubjects";
+import { VitaeSubjects, TempusSubjects } from "./LearningSubjects";
+import { allUpdatePosts, type UpdatePost } from "@/lib/update-posts";
 import CurrentCards from "./CurrentCards";
-import { source } from "@/lib/public-site";
+import ExploreSubject from "./ExploreSubject";
 
-function ProjectCard({
-  title,
-  status,
-  children,
-}: {
-  title: string;
-  status: string;
-  children: ReactNode;
-}) {
+function PostLinks({ topic }: { topic: "website" | "arcanum" }) {
   return (
-    <article className="roadmap-project">
-      <h3>{title}</h3>
-      <span className="updates-status-pill">{status}</span>
-      {children}
-    </article>
+    <ul className="pillar-posts">
+      {allUpdatePosts
+        .filter((p) => p.topic === topic)
+        .map((p) => (
+          <li key={p.id}>
+            <time dateTime={p.date}>{p.date}</time>{" "}
+            <a href={`/updates/${p.id}`}>{p.title}</a>
+            {p.source && p.updateType !== "release" && (
+              <>
+                {" "}
+                · <a href={p.source}>Source</a>
+              </>
+            )}
+          </li>
+        ))}
+    </ul>
   );
 }
-
-export default function UpdatesNext() {
+export default function UpdatesNext({
+  posts = allUpdatePosts,
+}: {
+  posts?: UpdatePost[];
+}) {
   return (
-    <section className="roadmap" aria-label="Coming next">
+    <section className="roadmap" aria-label="Explore">
       <CurrentCards
-        label="Development domains"
+        posts={posts}
         entries={[
           {
-            id: "application",
-            topic: "arcanum",
-            title: "Application",
-            summary: "Reflect on your phone and return to saved work.",
-            content: (
-              <>
-                <ProjectCard
-                  title="Returning to reflections"
-                  status="Walkthrough ahead"
-                >
-                  <p>
-                    The next walkthrough follows the path from opening Arcanum
-                    to finding a saved reflection. Reflection collections are
-                    integrated in the source and await a public release
-                    decision.
-                  </p>
-                  <a
-                    className="current-action"
-                    href="/updates/a19-core-integrated"
-                  >
-                    Read the reflection collections update →
-                  </a>
-                </ProjectCard>
-                <ProjectCard
-                  title="Recovering saved work"
-                  status="Device check pending"
-                >
-                  <p>
-                    Manual recovery testing across two devices remains open. The
-                    next check is whether a saved reflection can be recovered on
-                    the second device.
-                  </p>
-                </ProjectCard>
-              </>
-            ),
-          },
-          {
-            id: "technology",
-            topic: "arcnet",
-            title: "ARCnet technology",
-            summary: "Follow the work on time, place and provenance.",
-            content: (
-              <>
-                <ProjectCard
-                  title="Time and place in Tempus"
-                  status="Local runtime in development"
-                >
-                  <p>
-                    Tempus has a local runtime and a contract for recording
-                    time. The work ahead connects that record to place so a
-                    participant can understand when and where something
-                    happened.
-                  </p>
-                  <a
-                    className="current-action"
-                    href={source("docs/specs/tempus/tempus-anchor.md")}
-                  >
-                    Read the Tempus contract ↗
-                  </a>
-                </ProjectCard>
-                <ProjectCard title="The participant view" status="Review ahead">
-                  <p>
-                    The next review checks which parts of the proposed
-                    astronomical experience a participant can actually see and
-                    use in the build.
-                  </p>
-                  <a
-                    className="current-action"
-                    href="https://the-arcanum.net/explore/tempus"
-                  >
-                    Explore Tempus →
-                  </a>
-                </ProjectCard>
-              </>
-            ),
-          },
-          {
-            id: "web",
+            id: "arcanum",
+            title: "The Arcanum",
             topic: "website",
-            title: "Web experiences",
-            summary: "Follow mobile reading, navigation and installation.",
             content: (
               <>
-                <ProjectCard
-                  title="Reading Current on a phone"
-                  status="Preview in review"
+                <ExploreSubject
+                  title="Web introduction"
+                  description="Meet the world behind The Current."
                 >
                   <p>
-                    The phone walkthrough checks the space each card gets, how
-                    the feed scrolls and where you land when you return from a
-                    domain.
+                    The visual introduction follows the Arcanum mark through a
+                    sequence you can explore in your browser.
                   </p>
-                  <a
-                    className="current-action"
-                    href="/updates/archive?category=website"
-                  >
-                    Read the website journal →
+                  <a href="/">Visit The Arcanum homepage</a>
+                  <a href="https://the-arcanum.net/principles">
+                    Governance and source documents
                   </a>
-                </ProjectCard>
-                <ProjectCard
-                  title="Installing Current"
-                  status="Device review ahead"
+                  <a href="https://github.com/The-Architect-369/Arcanum/blob/main/docs/governance/alpha-founder-transition.md">
+                    Alpha participation terms and protections
+                  </a>
+                  <a href="https://github.com/The-Architect-369/Arcanum/blob/main/docs/compliance/license-and-attribution.md">
+                    Proposed licensing and attribution terms
+                  </a>
+                </ExploreSubject>
+                <ExploreSubject
+                  title="Website journal"
+                  description="See how the public web experience has changed."
+                >
+                  <PostLinks topic="website" />
+                  <a href="/updates/archive?category=website">
+                    Browse the journal →
+                  </a>
+                </ExploreSubject>
+                <ExploreSubject
+                  title="Great Journey"
+                  description="Take a question with you to Colorado Springs."
                 >
                   <p>
-                    The next installation check follows the web app option under
-                    Available and reviews its guidance on a phone.
+                    The five-part Tesla-inspired pilot invites you to orient
+                    yourself, investigate the history, notice the landscape,
+                    listen to other perspectives and return to your question.
                   </p>
-                </ProjectCard>
+                  <p>
+                    Before visiting, what do you expect to find? While there,
+                    what catches your attention? Afterward, what would you like
+                    to understand better?
+                  </p>
+                  <p>
+                    The published outline is an invitation to explore. Booking,
+                    affiliate relationships, a native Market connection and
+                    future publishing are exploratory.
+                  </p>
+                  <a href="https://journeys.the-arcanum.net/">
+                    Explore the pilot outline
+                  </a>
+                </ExploreSubject>
               </>
             ),
+          },
+          {
+            id: "hope",
+            title: "Hope",
+            topic: "hope",
+            content: (
+              <>
+                <ExploreSubject
+                  title="Experience"
+                  description="Follow the light through the Hope chapter."
+                  guide="opening"
+                  id="opening-guide"
+                >
+                  <p>
+                    In A Human Journey, the light becomes a pink octahedron.
+                    Follow the seven movements at your own pace, or read the
+                    words with motion turned off.
+                  </p>
+                  <a href="/#AX4-03?journey=hope">Open Hope on the web</a>{" "}
+                </ExploreSubject>
+                <ExploreSubject
+                  title="Capabilities"
+                  description="Keep a thought and return to it later."
+                  guide="reflections"
+                  id="reflections-guide"
+                >
+                  <blockquote className="reflection-sample">
+                    <small>Sample reflection</small>
+                    <p>Tomorrow I want to leave time for a walk.</p>
+                  </blockquote>
+                  <p>
+                    In the Android app you can save a reflection on your phone.
+                    Protected collections are integrated in development. Build
+                    34 has no verified cross-device recovery path.
+                  </p>
+                  <a href="/updates?view=available&platform=android">
+                    Open Experience →
+                  </a>
+                  <p>
+                    Planned work includes a wider offline reference library.
+                  </p>
+                  <PostLinks topic="arcanum" />
+                </ExploreSubject>
+                <ExploreSubject
+                  title="Last Light Principle"
+                  description="How could useful knowledge remain within reach offline?"
+                >
+                  <p>
+                    The proposed Last Light Atlas connects related ideas. In its
+                    gardening example, a question about growing food leads to
+                    soil, water and seasons, then back to sources you can read.
+                  </p>
+                  <p>
+                    The language proposal asks each resource to identify its
+                    language, dialect or register, usage examples and who
+                    reviewed them. For example, “lift” in British English and
+                    “elevator” in American English can point to the same
+                    machine. “Lift” in “lift the lid” has a different meaning.
+                  </p>
+                  <p>
+                    A wider offline library is an ambition. Speakers and
+                    community stewards would help decide which examples
+                    represent their usage.
+                  </p>
+                </ExploreSubject>
+              </>
+            ),
+          },
+          {
+            id: "arcnet",
+            title: "ARCnet",
+            topic: "arcnet",
+            content: <ArcnetSubjects />,
+          },
+          {
+            id: "vitae",
+            title: "Vitae",
+            topic: "vitae",
+            content: <VitaeSubjects />,
+          },
+          {
+            id: "tempus",
+            title: "Tempus",
+            topic: "tempus",
+            content: <TempusSubjects />,
           },
         ]}
       />
