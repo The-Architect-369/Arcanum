@@ -1,8 +1,32 @@
-import { Network, PanelsTopLeft, Smartphone } from "lucide-react";
-
 export type RoadmapTopic = "arcanum" | "arcnet" | "website";
-const icons = { arcanum: Smartphone, arcnet: Network, website: PanelsTopLeft };
-export default function CurrentTopicVisual({ topic }: { topic: RoadmapTopic }) {
-  const Icon = icons[topic];
-  return <Icon aria-hidden="true" size={25} strokeWidth={1.7} />;
+export type VisualTopic = RoadmapTopic | "hope" | "tempus" | "vitae";
+const symbols: Record<VisualTopic, string> = {
+  arcanum: "hope-subject",
+  hope: "hope-subject",
+  arcnet: "arcnet-subject",
+  website: "native-mark",
+  tempus: "tempus-subject",
+  vitae: "vitae-subject",
+};
+export default function CurrentTopicVisual({
+  topic,
+  pearlFront = false,
+}: {
+  topic: VisualTopic;
+  pearlFront?: boolean;
+}) {
+  return (
+    <span className={`doorway-art doorway-${topic}`} aria-hidden="true">
+      <img
+        src={
+          pearlFront
+            ? "/experience/v07/arcanum.svg"
+            : `/current-icons/${symbols[topic]}.svg`
+        }
+        alt=""
+        width="64"
+        height="64"
+      />
+    </span>
+  );
 }

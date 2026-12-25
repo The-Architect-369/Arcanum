@@ -57,7 +57,7 @@ function requestHost(path, host, userAgent) {
 for (const ua of Object.values(agents)) {
   for (const [host, heading] of [
     ["the-arcanum.net", "The Arcanum"],
-    ["updates.the-arcanum.net", "Updates"],
+    ["updates.the-arcanum.net", "Current"],
     ["journeys.the-arcanum.net", "Go somewhere. Come back with a question."],
     ["architect.the-arcanum.net", "Follow the build."],
     ["architectXthe-arcanumYnet", "The Arcanum"],
@@ -87,7 +87,7 @@ for (const ua of Object.values(agents)) {
     }
     if (host === "updates.the-arcanum.net") {
       assert.match(html, /class="current-lockup"/);
-      assert.match(html, /href="\/updates" aria-label="Arcanum Current/);
+      assert.match(html, /href="\/updates" aria-label="The Arcanum — The Current"/);
       assert.doesNotMatch(html, /class="public-header"/);
     } else {
       assert.ok(
@@ -311,7 +311,7 @@ assert.match(
   /application\/manifest\+json/,
 );
 const currentManifest = await currentManifestResponse.json();
-assert.match(currentManifest.name, /^Arcanum Current(?: Preview)?$/);
+assert.match(currentManifest.name, /^The Current(?: Preview)?$/);
 assert.equal(currentManifest.id, "/updates");
 assert.equal(currentManifest.scope, "/updates");
 assert.equal(currentManifest.start_url, "/updates?source=pwa");

@@ -4,7 +4,7 @@ export function GET() {
   return NextResponse.json(
     {
       id: "/updates",
-      name: preview ? "Arcanum Current Preview" : "Arcanum Current",
+      name: preview ? "The Current Preview" : "The Current",
       short_name: preview ? "Current Preview" : "Current",
       description:
         "Follow Arcanum development, available releases and anticipated work.",

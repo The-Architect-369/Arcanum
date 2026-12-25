@@ -32,6 +32,11 @@ export default function CurrentExperience({
   const select = useCallback((next: CurrentView) => {
     const main = document.querySelector<HTMLElement>("#public-main");
     positions.current[current.current] = main?.scrollTop ?? 0;
+    document
+      .querySelectorAll<HTMLVideoElement>(
+        `[data-current-view="${current.current}"] video`,
+      )
+      .forEach((video) => video.pause());
     current.current = next;
     setView(next);
   }, []);
@@ -39,11 +44,14 @@ export default function CurrentExperience({
     (next: CurrentView, retap = false) => {
       if (document.querySelector("dialog[open]")) return;
       if (current.current === next) {
+        if (retap && next === "next") {
+          history.replaceState(null, "", "/updates?view=next");
+        }
         if (retap && next === "updates")
           window.dispatchEvent(new Event("arcanum:updates-top"));
         return;
       }
-      history.pushState({ ...history.state }, "", `/updates?view=${next}`);
+      history.pushState(null, "", "/updates?view=" + next);
       select(next);
     },
     [select],
@@ -156,7 +164,7 @@ export function CurrentTabs({
     <>
       <h1 className="sr-only">
         {
-          { updates: "Updates", available: "Available", next: "Coming next" }[
+          { updates: "Current", available: "Experience", next: "Explore" }[
             navigation?.view ?? "updates"
           ]
         }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { CurrentArrival, CurrentInstallProvider } from "./CurrentInstall";
+import { CurrentBadgeProvider } from "./CurrentBadge";
 import CurrentHeader from "./CurrentHeader";
 import { repository, pillars, source, siteLog } from "@/lib/public-site";
 import PublicNav from "./PublicNav";
@@ -9,11 +10,13 @@ import "@/app/(marketing)/public-home.css";
 export function PublicShell({
   children,
   showFooter = true,
+  showInstallInvite = true,
   className,
   bottomNavigation,
 }: {
   children: React.ReactNode;
   showFooter?: boolean;
+  showInstallInvite?: boolean;
   className?: string;
   bottomNavigation?: React.ReactNode;
 }) {
@@ -32,7 +35,7 @@ export function PublicShell({
         <PublicNav />
       )}
       <main id="public-main" tabIndex={-1}>
-        {isCurrent && <CurrentArrival />}
+        {isCurrent && showInstallInvite && <CurrentArrival />}
         {children}
       </main>
       {bottomNavigation}
@@ -87,7 +90,9 @@ export function PublicShell({
     </div>
   );
   return isCurrent ? (
-    <CurrentInstallProvider>{content}</CurrentInstallProvider>
+    <CurrentInstallProvider>
+      <CurrentBadgeProvider>{content}</CurrentBadgeProvider>
+    </CurrentInstallProvider>
   ) : (
     content
   );

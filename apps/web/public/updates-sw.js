@@ -1,5 +1,5 @@
 // Updates-only worker. Private pages, APIs and APK/release files are never cached.
-const CACHE = "arcanum-updates-v12";
+const CACHE = "arcanum-updates-v14";
 const START = "/updates?source=pwa";
 const SHELL = [
   START,
@@ -8,6 +8,9 @@ const SHELL = [
   "/updates?view=next",
   "/updates/offline.html",
   "/current-icons/native-mark.svg",
+  "/experience/v07/arcanum.svg",
+  "/current-icons/vitae-subject.svg",
+  "/current-icons/tempus-subject.svg",
   "/current-icons/hope-pearl.svg",
   "/current-icons/hope-subject.svg",
   "/current-icons/arcnet-subject.svg",
@@ -18,9 +21,12 @@ const SHELL = [
 ];
 const isAsset = (url) =>
   url.origin === self.location.origin &&
-  (url.pathname === "/current-icons/native-mark.svg" ||
+  (url.pathname === "/experience/v07/arcanum.svg" ||
+    url.pathname === "/current-icons/native-mark.svg" ||
     url.pathname === "/current-icons/hope-pearl.svg" ||
-    /^\/current-icons\/(?:hope|vitae|tempus|arcnet)-subject\.svg$/.test(url.pathname) ||
+    /^\/current-icons\/(?:hope|vitae|tempus|arcnet)-subject\.svg$/.test(
+      url.pathname,
+    ) ||
     url.pathname.startsWith("/_next/static/") ||
     /^\/current-icons\/(?:icon|maskable)-(?:192|512)\.png$/.test(url.pathname));
 async function saveAsset(cache, url) {
@@ -42,7 +48,12 @@ self.addEventListener("install", (event) => {
             cache: "no-store",
             headers: { Accept: "text/html" },
           });
-          if (!response.ok) return;
+          if (!response.ok || response.redirected) return;
+          if (
+            isAsset(new URL(path, self.location.origin)) &&
+            response.headers.get("content-type")?.includes("text/html")
+          )
+            return;
           if (
             path.endsWith(".png") ||
             path.endsWith(".svg") ||

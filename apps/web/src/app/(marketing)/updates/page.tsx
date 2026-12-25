@@ -1,3 +1,4 @@
+import { FeedFiltersProvider } from "@/components/public/FeedFilters";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import CurrentExperience, {
@@ -11,13 +12,13 @@ import { PublicShell } from "@/components/public/PublicShell";
 import { allUpdatePosts } from "@/lib/update-posts";
 import "./updates.css";
 export const metadata: Metadata = {
-  title: "Arcanum Current · Follow the developing ARCnet",
+  title: "The Current · The Arcanum",
   description: "Come back, see what changed, and understand why it matters.",
-  applicationName: "Arcanum Current",
+  applicationName: "The Current",
   manifest: "/updates/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Arcanum Current",
+    title: "The Current",
     statusBarStyle: "default",
   },
   alternates: { canonical: "https://updates.the-arcanum.net/" },
@@ -25,9 +26,13 @@ export const metadata: Metadata = {
 export default async function UpdatesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ view?: string }>;
+  searchParams: Promise<{
+    view?: string;
+
+    platform?: string;
+  }>;
 }) {
-  const { view: requested } = await searchParams;
+  const { view: requested, platform } = await searchParams;
   if (requested === "website") redirect("/updates/archive?category=website");
   if (requested === "history") redirect("/updates/archive");
   const selected =
@@ -40,28 +45,32 @@ export default async function UpdatesPage({
           : requested;
   const view =
     selected === "available" || selected === "next" ? selected : "updates";
+  const posts = allUpdatePosts;
   return (
-    <CurrentExperience initialView={view}>
-      <PublicShell
-        showFooter={false}
-        className="updates-app"
-        bottomNavigation={<UpdatesTray active={view} />}
-      >
-        <div
-          className="updates-hub updates-experience"
-          data-updates-shell="true"
+    <FeedFiltersProvider>
+      <CurrentExperience initialView={view}>
+        <PublicShell
+          showFooter={false}
+          showInstallInvite={false}
+          className="updates-app"
+          bottomNavigation={<UpdatesTray active={view} />}
         >
-          <CurrentTabs
-            updates={
-              <section aria-label="Updates">
-                <UpdatesFeed posts={allUpdatePosts} />
-              </section>
-            }
-            available={<UpdatesAvailable />}
-            next={<UpdatesNext />}
-          />
-        </div>
-      </PublicShell>
-    </CurrentExperience>
+          <div
+            className="updates-hub updates-experience"
+            data-updates-shell="true"
+          >
+            <CurrentTabs
+              updates={
+                <section aria-label="Updates">
+                  <UpdatesFeed posts={posts} />
+                </section>
+              }
+              available={<UpdatesAvailable platform={platform} />}
+              next={<UpdatesNext posts={posts} />}
+            />
+          </div>
+        </PublicShell>
+      </CurrentExperience>
+    </FeedFiltersProvider>
   );
 }

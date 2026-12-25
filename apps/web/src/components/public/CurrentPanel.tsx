@@ -4,17 +4,20 @@ export default function CurrentPanel({
   title,
   label,
   onClose,
+  returnFocusRef,
   children,
 }: {
   title: string;
-  label: string;
+  label?: string;
   onClose: () => void;
-  children: React.ReactNode;
+  returnFocusRef?: React.RefObject<HTMLButtonElement | null>;
+  children: React.ReactNode | ((close: () => void) => React.ReactNode);
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const returnTo = useRef<HTMLElement | null>(null);
+  const scrollPositions = useRef<{ element: HTMLElement; top: number }[]>([]);
   const ownsEntry = useRef(false);
   const finished = useRef(false);
   const closing = useRef(false);
@@ -26,22 +29,34 @@ export default function CurrentPanel({
     } else dialog.current?.close();
   }
   useEffect(() => {
-    returnTo.current = document.activeElement as HTMLElement;
-    history.pushState(
-      { ...history.state, arcanumCurrentPanel: titleId },
-      "",
-      location.href,
-    );
-    ownsEntry.current = true;
+    if (!dialog.current?.open) {
+      returnTo.current =
+        returnFocusRef?.current ?? (document.activeElement as HTMLElement);
+      scrollPositions.current = [];
+      for (
+        let el: HTMLElement | null = returnTo.current;
+        el;
+        el = el.parentElement
+      ) {
+        if (el.scrollHeight > el.clientHeight)
+          scrollPositions.current.push({ element: el, top: el.scrollTop });
+      }
+      history.pushState(
+        { ...history.state, arcanumCurrentPanel: titleId },
+        "",
+        location.href,
+      );
+      ownsEntry.current = true;
+      dialog.current?.showModal();
+      close.current?.focus({ preventScroll: true });
+    }
     const back = () => {
       ownsEntry.current = false;
       dialog.current?.close();
     };
     window.addEventListener("popstate", back);
-    dialog.current?.showModal();
-    close.current?.focus();
     return () => window.removeEventListener("popstate", back);
-  }, [titleId]);
+  }, [titleId, returnFocusRef]);
   return (
     <dialog
       ref={dialog}
@@ -55,6 +70,10 @@ export default function CurrentPanel({
         if (finished.current) return;
         finished.current = true;
         returnTo.current?.focus({ preventScroll: true });
+        for (const { element, top } of scrollPositions.current) {
+          if (element.scrollTop !== top)
+            element.scrollTo({ top, behavior: "instant" });
+        }
         onClose();
       }}
       onClick={(event) => {
@@ -63,18 +82,20 @@ export default function CurrentPanel({
     >
       <div className="updates-post-panel-content">
         <div className="updates-post-panel-top">
-          <p className="updates-meta">{label}</p>
+          <h2 id={titleId}>{title}</h2>
           <button
             ref={close}
             type="button"
             aria-label="Close panel"
             onClick={requestClose}
           >
-            Close ×
+            <span aria-hidden="true">×</span>
           </button>
         </div>
-        <h2 id={titleId}>{title}</h2>
-        {children}
+        <div className="panel-reading">
+          {label && <p className="updates-meta">{label}</p>}
+          {typeof children === "function" ? children(requestClose) : children}
+        </div>
       </div>
     </dialog>
   );
