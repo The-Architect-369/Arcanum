@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke="#f8effb" stroke-opacity=".72" stroke-width=".85" stroke-linejoin="round"><defs><linearGradient id="facet0" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#e5f7ff"/><stop offset="1" stop-color="#b3dfef"/></linearGradient><linearGradient id="facet1" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#d0edfa"/><stop offset="1" stop-color="#98cadd"/></linearGradient><linearGradient id="facet2" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#c0e7f5"/><stop offset="1" stop-color="#8bbcd3"/></linearGradient><linearGradient id="facet3" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#a9d8eb"/><stop offset="1" stop-color="#7aaec9"/></linearGradient><linearGradient id="facet4" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#a0d1e7"/><stop offset="1" stop-color="#6e9ebd"/></linearGradient><linearGradient id="facet5" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#a7d1e5"/><stop offset="1" stop-color="#80a9c4"/></linearGradient><linearGradient id="facet6" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#9dbbd4"/><stop offset="1" stop-color="#7894b4"/></linearGradient></defs>
+  <polygon points="22.53,51.08 19.55,51.56 44.45,55.00" fill="url(#facet6)"/>
+  <polygon points="6.00,32.88 19.55,51.56 22.53,51.08" fill="url(#facet5)"/>
+  <polygon points="44.45,55.00 58.00,31.12 46.30,38.45" fill="url(#facet6)"/>
+  <polygon points="22.53,24.78 19.55,9.00 6.00,32.88" fill="url(#facet0)"/>
+  <polygon points="46.30,38.45 58.00,31.12 44.45,12.44" fill="url(#facet6)"/>
+  <polygon points="46.30,38.45 22.53,51.08 44.45,55.00" fill="url(#facet6)"/>
+  <polygon points="44.45,12.44 19.55,9.00 22.53,24.78" fill="url(#facet1)"/>
+  <polygon points="6.00,32.88 22.53,51.08 22.53,24.78" fill="url(#facet2)"/>
+  <polygon points="44.45,12.44 22.53,24.78 46.30,38.45" fill="url(#facet3)"/>
+  <polygon points="22.53,24.78 22.53,51.08 46.30,38.45" fill="url(#facet4)"/>
+</svg>

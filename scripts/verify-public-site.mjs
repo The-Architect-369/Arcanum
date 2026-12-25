@@ -56,13 +56,13 @@ function requestHost(path, host, userAgent) {
 // next.config. Similar names must not acquire another hostname's landing page.
 for (const ua of Object.values(agents)) {
   for (const [host, heading] of [
-    ["the-arcanum.net", "A Human Journey."],
+    ["the-arcanum.net", "The Arcanum"],
     ["updates.the-arcanum.net", "Updates"],
     ["journeys.the-arcanum.net", "Go somewhere. Come back with a question."],
     ["architect.the-arcanum.net", "Follow the build."],
-    ["architectXthe-arcanumYnet", "A Human Journey."],
-    ["journeysXthe-arcanumYnet", "A Human Journey."],
-    ["journeys.the-arcanum.net.example.org", "A Human Journey."],
+    ["architectXthe-arcanumYnet", "The Arcanum"],
+    ["journeysXthe-arcanumYnet", "The Arcanum"],
+    ["journeys.the-arcanum.net.example.org", "The Arcanum"],
   ]) {
     const response = await requestHost("/?from=verification", host, ua);
     assert.equal(
@@ -75,6 +75,16 @@ for (const ua of Object.values(agents)) {
       html.match(/<h1[\s\S]*?<\/h1>/)?.[0].includes(heading),
       `${host} has the intended landing`,
     );
+    if (heading === "The Arcanum") {
+      assert.match(html, /<main id="stage" data-scene="1"/);
+      assert.match(html, /For Human Being\./);
+      assert.match(
+        html,
+        /<a data-install href="\/updates\?source=pwa">Install Current<\/a>/,
+      );
+      assert.match(html, /href="\/updates\/manifest.webmanifest"/);
+      assert.doesNotMatch(html, /\.apk\b/i);
+    }
     if (host === "updates.the-arcanum.net") {
       assert.match(html, /class="current-lockup"/);
       assert.match(html, /href="\/updates" aria-label="Arcanum Current/);
@@ -99,7 +109,7 @@ for (const ua of Object.values(agents)) {
 const baseline = JSON.parse(
   await readFile(
     new URL(
-      "../docs/specs/public-site/v07-baseline-receipt.json",
+      "../docs/specs/public-site/cinematic-homepage-receipt.json",
       import.meta.url,
     ),
   ),
@@ -207,7 +217,15 @@ for (const [device, ua] of Object.entries(agents)) {
       `${device} ${path} must be directly public`,
     );
     const html = await response.text();
-    assert.match(html, /id="public-main"/, `${path} has public content`);
+    if (path === "/") {
+      assert.equal(
+        createHash("sha256").update(html).digest("hex"),
+        baseline.publicFiles["index.html"],
+        "The root serves the exact cinematic homepage",
+      );
+    } else {
+      assert.match(html, /id="public-main"/, `${path} has public content`);
+    }
     assert.equal(
       (html.match(/<h1[ >]/g) || []).length,
       1,
@@ -296,6 +314,17 @@ const currentManifest = await currentManifestResponse.json();
 assert.match(currentManifest.name, /^Arcanum Current(?: Preview)?$/);
 assert.equal(currentManifest.id, "/updates");
 assert.equal(currentManifest.scope, "/updates");
+assert.equal(currentManifest.start_url, "/updates?source=pwa");
+for (const ua of Object.values(agents)) {
+  const entry = await requestHost(
+    currentManifest.start_url,
+    "the-arcanum.net",
+    ua,
+  );
+  assert.equal(entry.status, 200);
+  assert.match(entry.body.toString("utf8"), /class="current-lockup"/);
+  checks++;
+}
 checks++;
 const logResponse = await fetch(new URL("/site-log.json", origin));
 assert.equal(logResponse.status, 200);
