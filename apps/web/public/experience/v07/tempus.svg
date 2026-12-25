@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke="#f8effb" stroke-opacity=".72" stroke-width=".85" stroke-linejoin="round"><defs><linearGradient id="facet0" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#f0e4ff"/><stop offset="1" stop-color="#cbb5e4"/></linearGradient><linearGradient id="facet1" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#e3d2f7"/><stop offset="1" stop-color="#bda3d7"/></linearGradient><linearGradient id="facet2" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#ddc9f4"/><stop offset="1" stop-color="#b398d1"/></linearGradient><linearGradient id="facet3" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#d1b9e9"/><stop offset="1" stop-color="#a38abe"/></linearGradient><linearGradient id="facet4" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#cbb5e3"/><stop offset="1" stop-color="#9981b6"/></linearGradient><linearGradient id="facet5" x1=".2" y1=".15" x2=".85" y2="1"><stop stop-color="#beaad7"/><stop offset="1" stop-color="#927da9"/></linearGradient></defs>
+  <polygon points="28.01,11.00 35.99,6.00 24.71,11.53 9.75,19.95 11.78,19.62" fill="url(#facet1)"/>
+  <polygon points="11.78,19.62 9.75,19.95 9.75,37.90 11.78,48.67 13.04,37.37" fill="url(#facet2)"/>
+  <polygon points="54.25,26.10 52.22,15.33 35.99,6.00 28.01,11.00 39.29,23.42" fill="url(#facet3)"/>
+  <polygon points="13.04,37.37 11.78,48.67 28.01,58.00 39.29,52.47 30.04,39.72" fill="url(#facet4)"/>
+  <polygon points="39.29,23.42 30.04,39.72 39.29,52.47 54.25,44.05 54.25,26.10" fill="url(#facet5)"/>
+  <polygon points="28.01,11.00 11.78,19.62 13.04,37.37 30.04,39.72 39.29,23.42" fill="url(#facet0)"/>
+</svg>

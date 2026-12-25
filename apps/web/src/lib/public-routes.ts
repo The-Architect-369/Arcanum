@@ -1,8 +1,15 @@
 const publicRoutes = new Set([
   "/",
   "/experience/v07/index.html",
-  "/experience/v07/style.c1b4a6732d75.css",
-  "/experience/v07/app.51b8278c670a.js",
+  "/experience/v07/hope.3c4c3b24acc3.mp3",
+  "/experience/v07/arcanum.svg",
+  "/experience/v07/arcnet.svg",
+  "/experience/v07/hope.svg",
+  "/experience/v07/stars.svg",
+  "/experience/v07/tempus.svg",
+  "/experience/v07/vitae.svg",
+  "/experience/v07/style.ca58450fff63.css",
+  "/experience/v07/app.e0126081a2ef.js",
 
   "/about",
   "/explore",

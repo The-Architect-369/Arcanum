@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Point-facing Hope octahedron with four distinct native domain hue families"><defs>
+<linearGradient id="arcanum" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#f1def6"/><stop offset="1" stop-color="#bd9ecf"/></linearGradient>
+<linearGradient id="vault" x2="0" y2="1"><stop stop-color="#e7f1de"/><stop offset="1" stop-color="#aac9af"/></linearGradient>
+<linearGradient id="studio" x2="0" y2="1"><stop stop-color="#fff0f3"/><stop offset="1" stop-color="#dfa8ca"/></linearGradient>
+<linearGradient id="forum" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6e5fa"/><stop offset="1" stop-color="#a4bbdf"/></linearGradient></defs>
+<g stroke="#f3dfea" stroke-width=".7" stroke-linejoin="round"><path data-domain="Arcanum" d="M32 5L59 32L32 32Z" fill="url(#arcanum)"/><path data-domain="Vault" d="M59 32L32 59L32 32Z" fill="url(#vault)"/><path data-domain="Studio" d="M32 59L5 32L32 32Z" fill="url(#studio)"/><path data-domain="Forum" d="M5 32L32 5L32 32Z" fill="url(#forum)"/></g><circle cx="32" cy="32" r=".9" fill="#fff3f7"/></svg>

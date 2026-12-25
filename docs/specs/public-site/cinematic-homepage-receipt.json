@@ -1,0 +1,18 @@
+{
+  "schema": "arcanum.cinematic-homepage/v1",
+  "canonicalBase": "889125898fab18e4f6044c445fe57189b4aa10af",
+  "source": "Reviewed cinematic homepage with opt-in synthetic Hope narration",
+  "authorityEffect": "none",
+  "publicFiles": {
+    "app.e0126081a2ef.js": "e0126081a2efd9e7e92f33472c4360e36b4b5fc5442d73733d117291c8d92dd2",
+    "arcanum.svg": "c680408769b866b2d4398ea60fafaceb7fe11c3f6c3458a75322d07b776f178e",
+    "arcnet.svg": "cf762f852cb48336f5c157810b1fcad4f66cb7f9c20e2b5686736789ebccb55f",
+    "hope.3c4c3b24acc3.mp3": "3c4c3b24acc3c40b1897dcdc08bdd7880a24345527585394b1afcfc1f26cfb5b",
+    "hope.svg": "98c35d6e07b4d40b514acdcddd8b7cc7d25166a3ea4640666716eac07b8b407c",
+    "index.html": "c81db246425f28df424b7cf05a48dd4a74abc1d8ad64ba650615ca674ae0cd67",
+    "stars.svg": "371be04eaabe515931aa1dff5b8d9da8d2640612e320b3a0c4258d40d7905bab",
+    "style.ca58450fff63.css": "ca58450fff63a5686064c8ec8e8b2c227d259562891d8679e00f389fd6424054",
+    "tempus.svg": "97b1190443276fac00ed7fd6848b12f3158af2cdfae2266ecd31cdef5107e28a",
+    "vitae.svg": "be604b21f9d6645b2dc3c3aaa8e434b8c05a5734d86b31167124fac8c134e455"
+  }
+}
