@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-25T06:28:03Z",
+  "generated_at": "2026-12-25T06:51:42Z",
   "repo": "The-Architect-369/Arcanum",
-  "commit": "1d1115bb9",
+  "commit": "37143c820",
   "generator_version": "1.5",
   "files": [
     {
@@ -1609,11 +1609,11 @@
     {
       "path": "apps/web/public/updates-sw.js",
       "type": "file",
-      "size_bytes": 4931,
-      "last_modified_commit": "21b12835f",
+      "size_bytes": 5310,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".js",
-      "lines": 147
+      "lines": 158
     },
     {
       "path": "apps/web/public/updates/a14-2/SHA256SUMS",
@@ -1807,8 +1807,8 @@
     {
       "path": "apps/web/public/updates/offline.html",
       "type": "file",
-      "size_bytes": 821,
-      "last_modified_commit": "806b56933",
+      "size_bytes": 822,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".html",
       "lines": 1
@@ -2437,11 +2437,11 @@
     {
       "path": "apps/web/src/app/(marketing)/updates/[slug]/page.tsx",
       "type": "file",
-      "size_bytes": 1863,
-      "last_modified_commit": "806b56933",
+      "size_bytes": 1430,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 61
+      "lines": 49
     },
     {
       "path": "apps/web/src/app/(marketing)/updates/archive/page.tsx",
@@ -2455,29 +2455,29 @@
     {
       "path": "apps/web/src/app/(marketing)/updates/layout.tsx",
       "type": "file",
-      "size_bytes": 656,
-      "last_modified_commit": "012ac6930",
+      "size_bytes": 948,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 29
+      "lines": 39
     },
     {
       "path": "apps/web/src/app/(marketing)/updates/page.tsx",
       "type": "file",
-      "size_bytes": 2273,
-      "last_modified_commit": "29ce8dbc7",
+      "size_bytes": 2546,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 67
+      "lines": 76
     },
     {
       "path": "apps/web/src/app/(marketing)/updates/updates.css",
       "type": "file",
-      "size_bytes": 28310,
-      "last_modified_commit": "21b12835f",
+      "size_bytes": 45798,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".css",
-      "lines": 1398
+      "lines": 1787
     },
     {
       "path": "apps/web/src/app/activate/page.tsx",
@@ -2572,8 +2572,8 @@
     {
       "path": "apps/web/src/app/updates/manifest.webmanifest/route.ts",
       "type": "file",
-      "size_bytes": 1373,
-      "last_modified_commit": "012ac6930",
+      "size_bytes": 1365,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".ts",
       "lines": 52
@@ -2714,67 +2714,94 @@
       "lines": 13
     },
     {
-      "path": "apps/web/src/components/public/CurrentCards.tsx",
+      "path": "apps/web/src/components/public/ArcnetSubjects.tsx",
       "type": "file",
-      "size_bytes": 2995,
-      "last_modified_commit": "50436120a",
+      "size_bytes": 2483,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 107
+      "lines": 62
+    },
+    {
+      "path": "apps/web/src/components/public/CurrentBadge.tsx",
+      "type": "file",
+      "size_bytes": 5861,
+      "last_modified_commit": "37143c820",
+      "is_empty": false,
+      "extension": ".tsx",
+      "lines": 203
+    },
+    {
+      "path": "apps/web/src/components/public/CurrentCards.tsx",
+      "type": "file",
+      "size_bytes": 5220,
+      "last_modified_commit": "37143c820",
+      "is_empty": false,
+      "extension": ".tsx",
+      "lines": 169
     },
     {
       "path": "apps/web/src/components/public/CurrentExperience.tsx",
       "type": "file",
-      "size_bytes": 5389,
-      "last_modified_commit": "29ce8dbc7",
+      "size_bytes": 5648,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 175
+      "lines": 183
     },
     {
       "path": "apps/web/src/components/public/CurrentHeader.tsx",
       "type": "file",
-      "size_bytes": 1423,
-      "last_modified_commit": "a8269f07a",
+      "size_bytes": 1599,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 40
+      "lines": 47
     },
     {
       "path": "apps/web/src/components/public/CurrentInstall.tsx",
       "type": "file",
-      "size_bytes": 6324,
-      "last_modified_commit": "012ac6930",
+      "size_bytes": 6209,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 198
+      "lines": 203
     },
     {
       "path": "apps/web/src/components/public/CurrentPanel.tsx",
       "type": "file",
-      "size_bytes": 2211,
-      "last_modified_commit": "0259a1532",
+      "size_bytes": 3164,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 81
+      "lines": 102
     },
     {
       "path": "apps/web/src/components/public/CurrentPlatformChooser.tsx",
       "type": "file",
-      "size_bytes": 5016,
-      "last_modified_commit": "a8269f07a",
+      "size_bytes": 6793,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 171
+      "lines": 219
+    },
+    {
+      "path": "apps/web/src/components/public/CurrentReading.tsx",
+      "type": "file",
+      "size_bytes": 2886,
+      "last_modified_commit": "37143c820",
+      "is_empty": false,
+      "extension": ".tsx",
+      "lines": 108
     },
     {
       "path": "apps/web/src/components/public/CurrentTopicVisual.tsx",
       "type": "file",
-      "size_bytes": 387,
-      "last_modified_commit": "723c3deb9",
+      "size_bytes": 791,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 8
+      "lines": 32
     },
     {
       "path": "apps/web/src/components/public/DownloadAndroid.tsx",
@@ -2784,6 +2811,42 @@
       "is_empty": false,
       "extension": ".tsx",
       "lines": 30
+    },
+    {
+      "path": "apps/web/src/components/public/ExploreSubject.tsx",
+      "type": "file",
+      "size_bytes": 1616,
+      "last_modified_commit": "37143c820",
+      "is_empty": false,
+      "extension": ".tsx",
+      "lines": 60
+    },
+    {
+      "path": "apps/web/src/components/public/FeedCard.tsx",
+      "type": "file",
+      "size_bytes": 1267,
+      "last_modified_commit": "37143c820",
+      "is_empty": false,
+      "extension": ".tsx",
+      "lines": 47
+    },
+    {
+      "path": "apps/web/src/components/public/FeedFilters.tsx",
+      "type": "file",
+      "size_bytes": 3660,
+      "last_modified_commit": "37143c820",
+      "is_empty": false,
+      "extension": ".tsx",
+      "lines": 115
+    },
+    {
+      "path": "apps/web/src/components/public/LearningSubjects.tsx",
+      "type": "file",
+      "size_bytes": 3560,
+      "last_modified_commit": "37143c820",
+      "is_empty": false,
+      "extension": ".tsx",
+      "lines": 106
     },
     {
       "path": "apps/web/src/components/public/PillarCarousel.tsx",
@@ -2806,65 +2869,74 @@
     {
       "path": "apps/web/src/components/public/PublicShell.tsx",
       "type": "file",
-      "size_bytes": 6706,
-      "last_modified_commit": "5a7f2b283",
+      "size_bytes": 6898,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 226
+      "lines": 231
     },
     {
       "path": "apps/web/src/components/public/UpdateRows.tsx",
       "type": "file",
-      "size_bytes": 3588,
-      "last_modified_commit": "4c79c8cd9",
+      "size_bytes": 993,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 111
+      "lines": 31
+    },
+    {
+      "path": "apps/web/src/components/public/UpdateStory.tsx",
+      "type": "file",
+      "size_bytes": 2694,
+      "last_modified_commit": "37143c820",
+      "is_empty": false,
+      "extension": ".tsx",
+      "lines": 87
     },
     {
       "path": "apps/web/src/components/public/UpdatesAvailable.tsx",
       "type": "file",
-      "size_bytes": 2496,
-      "last_modified_commit": "29ce8dbc7",
+      "size_bytes": 379,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 62
+      "lines": 11
     },
     {
       "path": "apps/web/src/components/public/UpdatesFeed.tsx",
       "type": "file",
-      "size_bytes": 6052,
-      "last_modified_commit": "5a7f2b283",
+      "size_bytes": 2759,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 177
+      "lines": 88
     },
     {
       "path": "apps/web/src/components/public/UpdatesInstall.tsx",
       "type": "file",
-      "size_bytes": 1158,
-      "last_modified_commit": "5a7f2b283",
+      "size_bytes": 3070,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 32
+      "lines": 87
     },
     {
       "path": "apps/web/src/components/public/UpdatesNext.tsx",
       "type": "file",
-      "size_bytes": 4847,
-      "last_modified_commit": "29ce8dbc7",
+      "size_bytes": 7246,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 145
+      "lines": 186
     },
     {
       "path": "apps/web/src/components/public/UpdatesTray.tsx",
       "type": "file",
-      "size_bytes": 2573,
-      "last_modified_commit": "5a7f2b283",
+      "size_bytes": 2903,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".tsx",
-      "lines": 84
+      "lines": 94
     },
     {
       "path": "apps/web/src/components/shared/CTAActivate.tsx",
@@ -3832,20 +3904,20 @@
     {
       "path": "apps/web/src/lib/update-filters.ts",
       "type": "file",
-      "size_bytes": 964,
-      "last_modified_commit": "806b56933",
+      "size_bytes": 950,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".ts",
-      "lines": 32
+      "lines": 36
     },
     {
       "path": "apps/web/src/lib/update-posts.ts",
       "type": "file",
-      "size_bytes": 3340,
-      "last_modified_commit": "605cb12c0",
+      "size_bytes": 7093,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".ts",
-      "lines": 78
+      "lines": 169
     },
     {
       "path": "apps/web/src/lib/utils.ts",
@@ -10375,8 +10447,8 @@
     {
       "path": "scripts/verify-public-site.mjs",
       "type": "file",
-      "size_bytes": 11526,
-      "last_modified_commit": "1d1115bb9",
+      "size_bytes": 11535,
+      "last_modified_commit": "37143c820",
       "is_empty": false,
       "extension": ".mjs",
       "lines": 359
